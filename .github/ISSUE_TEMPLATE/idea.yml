@@ -1,0 +1,20 @@
+name: 使用建议 · Feature request
+description: 说说哪一步花时间，或分享试用体验。Share a workflow that takes too long.
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是公开讨论区，请隐藏客户和供应商信息。Please omit all private or identifying information.
+  - type: input
+    id: role
+    attributes:
+      label: 处理哪一类商品 / Product category
+      placeholder: "服装、3C 配件、鞋包、摄影交付…"
+  - type: textarea
+    id: task
+    attributes:
+      label: 目前怎么做，哪一步最想改善 / Current workflow and desired change
+      placeholder: "同一款有十个颜色，摄影师用文件夹区分颜色。希望能按文件夹先分组。"
+    validations:
+      required: true

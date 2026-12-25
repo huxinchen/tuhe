@@ -1,0 +1,27 @@
+# Release archives, customer data and local settings stay outside the public repository.
+*.zip
+*.gguf
+*.onnx
+*.exe
+*.log
+.env*
+*.csv
+*.xls*
+!examples/catalog.xlsx
+!examples/report.xlsx
+!demo/夏季上新.xlsx
+vision-plus/
+*.spec
+交付/
+outputs/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.part
+.DS_STORE
+.work/
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

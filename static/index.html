@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图核 · 商品图核对</title><link rel="icon" href="static/logo.svg"><link rel="stylesheet" href="static/app.css">
+<link rel="stylesheet" href="static/v2.css">
+<script defer src="static/icons.js"></script><script defer src="static/app.js"></script><script defer src="static/forms.js"></script><script defer src="static/review.js"></script><script defer src="static/events.js"></script></head>
+<body><header><div class="wrap bar">
+<div class="brand"><img src="static/logo.svg" alt="">图核</div><div class="sep"></div><div class="product">商品图核对</div>
+<div class="push"></div><span class="local"><i></i>本机离线处理</span>
+<label class="actor">复核人<input id="actor" maxlength="36" placeholder="姓名或工号" autocomplete="off"></label>
+<button data-do="help" class="bare" id="help">使用说明</button><button class="primary" data-do="new" id="create">新建核对</button>
+</div></header>
+<main class="wrap" id="main" aria-live="polite"></main>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+</body></html>

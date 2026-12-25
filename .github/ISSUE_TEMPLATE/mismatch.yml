@@ -1,0 +1,41 @@
+name: 漏检或误报 · Missed case
+description: 用一条脱敏的 SKU 样例解释哪里不对。Please use synthetic examples only.
+title: "[核对] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **所有内容公开可见。** 请用虚构商品编码，不要粘贴客户清单、价格、订单、网盘地址或原始报告。可用文字描述图片。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 核对项目 / Check
+      options:
+        - 颜色 / Color
+        - 型号文字 / Model text
+        - 品类或款式 / Category or appearance
+        - 文件匹配或缺图 / Matching or missing files
+        - 重图 / Duplicates
+        - 导出或复核 / Review and export
+        - 其他 / Other
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: 表里写了什么 / Catalog entry
+      placeholder: "SKU-DEMO-01，红色运动鞋，需 2 张"
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: 来图、实际提示和预期结果 / Images, result and expectation
+      placeholder: "两张都是蓝鞋，一张标了颜色不符，另一张没有。希望能标出第二张。"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本和审核方式 / Version and policy
+      placeholder: "Windows 11，2.0.0 基础版，逐款全检"
