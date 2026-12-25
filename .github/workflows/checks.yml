@@ -1,0 +1,38 @@
+name: Windows tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'requirements.txt'
+      - 'tools/prepare_models.py'
+      - 'models/**'
+      - 'demo/**'
+      - '.github/workflows/checks.yml'
+permissions:
+  contents: read
+concurrency:
+  group: tuhe-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify and extract the pinned ONNX models
+        run: python tools/prepare_models.py
+      - name: Check the sample batch and approval gates
+        run: python -m unittest -v test_audit test_review
