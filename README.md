@@ -3,6 +3,7 @@
   <h1>图核 Tuhe</h1>
   <p><strong>上架前，把 Excel 商品表和整批图片对一遍。</strong></p>
   <p>Offline product image QA for e-commerce · Python · Windows x64 · <a href="LICENSE">MIT</a></p>
+  <a href="https://github.com/huxinchen/tuhe/actions/workflows/checks.yml"><img alt="Windows 自动化测试状态" src="https://github.com/huxinchen/tuhe/actions/workflows/checks.yml/badge.svg?branch=main" /></a>
   <p><a href="https://huxinchen.github.io/tuhe/"><strong>在线试一轮</strong></a>　·　<a href="https://github.com/huxinchen/tuhe/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="https://huxinchen.github.io/tuhe/#video">看 34 秒演示</a>　·　<a href="README.en.md">English</a></p>
 </div>
 
