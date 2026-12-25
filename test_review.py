@@ -10,7 +10,9 @@ class Safety(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root=Path(tmp.name)
+        # Windows runners may use an 8.3 alias for TEMP. Match app.scan's
+        # canonical root before testing file containment and re-verification.
+        self.root=Path(tmp.name).resolve()
         self.src=self.root/'incoming'
         self.src.mkdir()
         self.ref=self.root/'reference'
@@ -133,6 +135,9 @@ class Safety(unittest.TestCase):
             self.assertTrue(b['stale'])
             self.assertEqual(b['summary']['passed'],0)
             path.write_bytes(old)
+    def test_recheck_rejects_files_outside_batch(self):
+        with self.assertRaisesRegex(ValueError,'图片路径已变化'):
+            audit.source_bytes(self.src,dict(path='../goods.csv',digest=''))
     def test_replacement_ocr_and_backend_checks(self):
         self.file.write_text('sku,名称,型号\nPC,手机壳,iPhone 16\n',encoding='utf8')
         shutil.copy('assets/item4.png',self.src/'z.png')
