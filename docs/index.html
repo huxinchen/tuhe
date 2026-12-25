@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="图核用本机 AI 核对 Excel 商品表和 SKU 图片，提示颜色、型号、缺图和重图。在线试做四道题，或下载 MIT 开源的 Windows 应用。">
+  <meta property="og:title" content="你能看出这批商品图哪里配错了吗？ · 图核 Tuhe">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://huxinchen.github.io/tuhe/media/cover.png">
+  <meta property="og:url" content="https://huxinchen.github.io/tuhe/">
+  <meta property="og:description" content="用四个模拟 SKU 试试眼力。看图核如何找出错色、型号冲突、缺图和重图。">
+  <meta name="theme-color" content="#fbfcff">
+  <title>图核 Tuhe · 商品图上架前核对</title>
+  <link rel="icon" href="media/logo.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="quiz.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a href="./" class="brand"><img src="media/logo.svg" alt="" width="36" height="36">图核 <span>Tuhe</span></a>
+  <div class="links">
+    <a href="#video">演示视频</a>
+    <a href="report.html">示例报告</a>
+    <a href="https://github.com/huxinchen/tuhe/blob/main/README.en.md" lang="en">EN</a>
+    <a class="github" href="https://github.com/huxinchen/tuhe" aria-label="前往 GitHub 仓库，查看源码或点 Star"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.15 6.38 7.04 1.02-5.1 4.97 1.2 7.01L12 18.07l-6.29 3.31 1.2-7.01-5.1-4.97 7.04-1.02z"/></svg> GitHub <span>Star</span></a>
+  </div>
+</nav></header>
+<main>
+ <div class="sky">
+  <section class="hero wrap">
+    <div class="lead">
+      <div class="eyebrow"><i></i> 图核 2.0　/　MIT 开源</div>
+      <h1>商品图配错了？<br><em>上架前查出来。</em></h1>
+      <p>把 Excel 商品表和供应商来图交给图核。它会标出颜色和型号冲突，找出缺图、重图，再由你确认要用的照片。</p>
+      <div class="cta">
+        <a class="primary" href="https://github.com/huxinchen/tuhe/releases/latest"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 版</a>
+        <a class="watch" href="#video"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7 7 5-7 5z"/></svg>看 34 秒演示</a>
+      </div>
+      <div class="fine">Windows 10 / 11 x64　·　图片在本机处理　·　无需密钥</div>
+    </div>
+    <div class="trial" id="quiz" aria-label="四道商品图片核对模拟题">
+      <div class="qtop"><strong>试试你的眼力</strong><div class="meter" aria-hidden="true"></div><span id="number">01 / 04</span></div>
+      <div id="question" aria-live="polite"><noscript>互动示例需要 JavaScript。也可以直接查看<a href="report.html">核对报告</a>。</noscript></div>
+      <div class="qbottom">模拟商品 · 预设答案 · 网页不接收你的文件</div>
+    </div>
+  </section>
+ </div>
+ <section class="wrap walkthrough" id="video">
+   <div class="cap">工作台实拍</div>
+   <h2>9 款商品，4 处异常，最后交付了几款？</h2>
+   <div class="story">
+    <video controls playsinline preload="none" poster="media/cover.png" aria-label="图核 34 秒中文操作演示，含内嵌字幕" src="media/demo.mp4"><a href="media/demo.mp4">下载演示视频</a></video>
+    <div class="chapters">
+     <button data-time="3.8"><span>00:04</span><span><b>导入表格和图片</b><small>按商品编码、文件名或相对路径配图。</small></span></button>
+     <button data-time="11.6"><span>00:12</span><span><b>读清包装上的型号</b><small>表里是 iPhone 16，包装却写着 15。</small></span></button>
+     <button data-time="19.6"><span>00:20</span><span><b>换回红鞋，背包图去重</b><small>重新检查选图，记录谁做了确认。</small></span></button>
+     <button data-time="24.1"><span>00:24</span><span><b>7 款放行，2 款待补换</b><small>原图不变，只整理通过审核的副本。</small></span></button>
+    </div>
+   </div>
+   <p class="note">视频中优先复核 4 款异常。默认全检下，另外 5 款也需人工确认。<a href="report.html">打开这批商品的看图报告 ↗</a></p>
+ </section>
+ <section class="rules"><div class="wrap">
+    <div class="cap">审核方式</div>
+    <h2>哪些图片可以放行，由你决定。</h2>
+    <div class="columns">
+      <div><h3>逐款全检</h3><p>默认每款都要人工确认，适合新供应商和高价值商品。修改源文件后需重新核对。</p></div>
+      <div><h3>5% 或 20% 抽检</h3><p>异常和存疑款单独审核。从正常款中抽检，发现需要退回或换图的正常款时，整批转全检。</p></div>
+      <div><h3>双人复核</h3><p>初审选图，另一位同事终审。软件会检查两个本地署名是否不同，无法验证真实身份。</p></div>
+    </div>
+    <p class="note">外观相似度不能证明型号一致。看不清标签时，请找供应商确认。任何审核方式都可能漏检。</p>
+ </div></section>
+ <section class="wrap closing">
+   <div><h2>下一批，拿 10 款试试。</h2><p>建议先试基础版。遇到漏检，欢迎用虚构编码描述一个案例。</p></div>
+   <div class="cta"><a class="primary" href="https://github.com/huxinchen/tuhe/releases/latest">获取图核 2.0 ↗</a><a class="watch" href="https://github.com/huxinchen/tuhe/issues/new/choose">反馈案例 ↗</a></div>
+ </section>
+</main>
+<footer><div class="wrap"><span>图核 Tuhe　·　MIT　·　huxinchen</span><a href="https://github.com/huxinchen/tuhe">查看源码，给项目点 Star ↗</a></div></footer>
+</body>
+</html>
