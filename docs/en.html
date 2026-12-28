@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review product photos against an Excel catalog on your device. Try four examples or download the Windows app.">
+  <meta property="og:title" content="Can you spot the mismatched product photos? · Tuhe">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://huxinchen.github.io/tuhe/media/cover.png">
+  <meta property="og:url" content="https://huxinchen.github.io/tuhe/">
+  <meta property="og:description" content="Try four sample SKUs and see how Tuhe detects mismatches.">
+  <meta name="theme-color" content="#fbfcff">
+  <title>Tuhe · Product image review</title>
+  <link rel="icon" href="media/logo.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="star.js"></script>
+  <script defer src="quiz.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+  <a href="en.html" class="brand"><img src="media/logo.svg" alt="" width="36" height="36">Tuhe</a>
+  <div class="links">
+    <a href="#video">Demo</a>
+    <a href="report.html">Report (ZH)</a>
+    <a href="./" lang="zh-CN">中文</a>
+    <a class="github" target="_blank" rel="noopener noreferrer" href="https://github.com/huxinchen/tuhe" aria-label="View or star Tuhe on GitHub"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.15 6.38 7.04 1.02-5.1 4.97 1.2 7.01L12 18.07l-6.29 3.31 1.2-7.01-5.1-4.97 7.04-1.02z"/></svg> <span>Star</span></a>
+  </div>
+</nav></header>
+<main>
+ <div class="sky">
+  <section class="hero wrap">
+    <div class="lead">
+      <div class="eyebrow"><i></i> Tuhe 2.0　/　MIT</div>
+      <h1>Wrong photo?<br><em>Catch it early.</em></h1>
+      <p>Compare your Excel catalog with supplier photos. Spot missing or repeated images, color conflicts and model mismatches before you publish.</p>
+      <div class="cta">
+        <a class="primary" data-star-download target="_blank" rel="noopener noreferrer" href="https://github.com/huxinchen/tuhe/releases/latest"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get Windows app</a>
+        <a class="watch" href="#video"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="m10 7 7 5-7 5z"/></svg>34s demo</a>
+      </div>
+      <div class="fine">Windows 10 / 11 x64　·　Local processing · Chinese desktop UI</div>
+    </div>
+    <div class="trial" id="quiz" aria-label="Product image quiz">
+      <div class="qtop"><strong>Spot the issue</strong><div class="meter" aria-hidden="true"></div><span id="number">01 / 04</span></div>
+      <div id="question" aria-live="polite"><noscript>Enable JavaScript for the quiz or see the <a href="report.html">report</a>.</noscript></div>
+      <div class="qbottom">Sample products · Preset answers · No uploads</div>
+    </div>
+  </section>
+ </div>
+ <section class="wrap walkthrough" id="video">
+   <div class="cap">Walkthrough</div>
+   <h2>Nine products, four issues. What gets approved?</h2>
+   <div class="story">
+    <video controls playsinline preload="none" poster="media/cover.png" aria-label="34-second demo in Chinese with embedded captions" src="media/demo.mp4"><a href="media/demo.mp4">Download demo</a></video>
+    <div class="chapters">
+     <button data-time="3.8"><span>00:04</span><span><b>Load a catalog and photos</b><small>Match SKUs, file names or relative paths.</small></span></button>
+     <button data-time="11.6"><span>00:12</span><span><b>Check the model</b><small>The packaging says 15. The catalog says 16.</small></span></button>
+     <button data-time="19.6"><span>00:20</span><span><b>Correct the photos</b><small>Select the red shoe and remove a duplicate bag.</small></span></button>
+     <button data-time="24.1"><span>00:24</span><span><b>Seven approved, two pending</b><small>Only approved copies go to the output folder.</small></span></button>
+    </div>
+   </div>
+   <p class="note">The demo prioritizes four issues. Full review also requires checking the other five. <a href="report.html">Sample report (Chinese) ↗</a></p>
+ </section>
+ <section class="rules"><div class="wrap">
+    <div class="cap">Review options</div>
+    <h2>You decide what gets approved.</h2>
+    <div class="columns">
+      <div><h3>Full review</h3><p>Check every product. Review again if the original files change.</p></div>
+      <div><h3>5% or 20% sampling</h3><p>Review flagged items plus a sample. If a sampled item needs changes, check the whole batch.</p></div>
+      <div><h3>Two reviewers</h3><p>One person selects and another approves. Tuhe checks for different names and cannot verify identities.</p></div>
+    </div>
+    <p class="note">Similar products can have different model numbers. Check unclear labels with the supplier. All methods can miss issues.</p>
+ </div></section>
+ <section class="wrap closing">
+   <div><h2>Try ten products.</h2><p>Start with the base edition. Use fictional SKUs when reporting issues.</p></div>
+   <div class="cta"><a class="primary" data-star-download target="_blank" rel="noopener noreferrer" href="https://github.com/huxinchen/tuhe/releases/latest">Download Tuhe ↗</a><a class="watch" href="https://github.com/huxinchen/tuhe/issues/new/choose">Report an issue ↗</a></div>
+ </section>
+</main>
+<footer><div class="wrap"><span>Tuhe　·　MIT　·　huxinchen</span><a href="https://github.com/huxinchen/tuhe">View source and star on GitHub ↗</a></div></footer>
+</body>
+</html>

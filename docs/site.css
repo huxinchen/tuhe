@@ -116,3 +116,8 @@ footer>div{padding:24px 0;gap:12px;flex-wrap:wrap}
 }
 @media(max-width:360px){.lead .cta{gap:6px}.lead .cta a{padding:11px 8px}.lead .cta svg{width:16px}.brand span{display:none}.choices button{font-size:12px}.fine{font-size:11px}h1{font-size:35px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+:lang(en) .lead h1{font-size:clamp(33px,4.2vw,64px);letter-spacing:-.04em}
+html[lang=en] .cta{flex-wrap:wrap}
+html[lang=en] .choices button{white-space:normal;line-height:1.25}
+html[lang=en] .feedback p{line-height:1.4}
+@media(max-width:520px){html[lang=en] .choices button{font-size:11px;padding:8px 3px}html[lang=en] .product{flex-wrap:wrap}}

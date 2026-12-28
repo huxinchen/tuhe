@@ -1,3 +1,22 @@
+// The desktop server uses a fresh loopback port each launch. Only a non-identifying
+// preference is stored locally. No repository request is sent until a link is opened.
+let starSeen=false;
+function rememberStar(){
+ starSeen=true;
+ try {document.cookie='tuhe_star_seen=1; Max-Age=34560000; Path=/; SameSite=Strict';}catch{}
+}
+document.querySelector('.repo-star').addEventListener('click',rememberStar);
+function afterExport(){
+ if(starSeen)return;
+ try {if(document.cookie.split('; ').includes('tuhe_star_seen=1'))return;}catch{}
+ const row=document.createElement('aside');
+ row.className='tuhe-invite';
+ row.innerHTML='<strong>图核帮到你了吗？ · Was Tuhe helpful?</strong><div><a href="https://github.com/huxinchen/tuhe" target="_blank" rel="noopener noreferrer">去 GitHub 点 Star · Star on GitHub</a><button type="button">已点过 / 关闭 · Dismiss</button></div>';
+ row.querySelector('button').onclick=()=>row.remove();
+ row.querySelector('a').onclick=()=>setTimeout(()=>row.remove(),0);
+ m.querySelector('.mbody').append(row);
+ rememberStar();
+}
 function newCheck(){
  const t=form.t,f=form.f;
  const fields={sku:'商品编码',name:'商品名称',color:'颜色',model:'适用型号',file:'指定图片',qty:'应有图数'};
@@ -66,7 +85,7 @@ async function waitJob(mode,boot=false){
   if(mode==='export'&&st.export&&!boot){
     const o=st.export;
     pop('导出完成',`<div class="success">${icon('CircleCheck',32)}<div><h3>${o.onlyReport?'仅导出报告，未复制图片':o.products+' 款商品，'+o.copied+' 张图片副本'}</h3><p>${o.pending} 款未放行，已列入核对报告。</p></div></div>
-    <div class="note">${esc(o.folder)}</div><p>核对报告.xlsx　/　看图复核.html${o.onlyReport?'':'　/　已通过图片'}</p>`,button('close','完成','outline')+button('reveal',icon('FolderOpen')+' 打开结果目录','primary'));return;
+    <div class="note">${esc(o.folder)}</div><p>核对报告.xlsx　/　看图复核.html${o.onlyReport?'':'　/　已通过图片'}</p>`,button('close','完成','outline')+button('reveal',icon('FolderOpen')+' 打开结果目录','primary'));afterExport();return;
   }
   batch=await api('result');if(!batch)throw Error(st.error||'无法载入批次，请新建核对。');
   filter=batch.rows.some(needsReview)?'pending':'all';

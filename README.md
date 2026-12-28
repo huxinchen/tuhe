@@ -7,6 +7,9 @@
   <p><a href="https://huxinchen.github.io/tuhe/"><strong>在线试一轮</strong></a>　·　<a href="https://github.com/huxinchen/tuhe/releases/latest"><strong>下载 Windows 版</strong></a>　·　<a href="https://huxinchen.github.io/tuhe/#video">看 34 秒演示</a>　·　<a href="README.en.md">English</a></p>
 </div>
 
+[![在 GitHub 上点 Star](docs/star.svg)](https://github.com/huxinchen/tuhe)　如果这个工具帮到了你，欢迎点击仓库右上角的 Star。下载和使用无需点赞。
+
+
 **表里写红鞋，文件名也对，为什么还是配成了蓝鞋？** 下面这双鞋和标准图的外观相似度达 **0.98**。图核单独检查主色，仍然把它标为「颜色不符」。相似度只能说明外形接近。
 
 [![图核实拍。红色标准图与蓝色来图并排，待复核列表标出颜色、型号、缺图及重复图片。](docs/media/workbench.png)](https://huxinchen.github.io/tuhe/)
@@ -36,8 +39,8 @@
 
 | 版本 | 适合的任务 |
 | --- | --- |
-| [Windows 基础版 · 152 MB](https://github.com/huxinchen/tuhe/releases/download/v2.0.0/Tuhe-2.0.0-Windows-x64.zip) | 推荐先用。批量检查、OCR、标准图比对、整批看图和审核导出 |
-| [Windows 增强版 · 1.74 GB](https://github.com/huxinchen/tuhe/releases/download/v2.0.0/Tuhe-2.0.0-Windows-x64-Plus.zip) | 包含基础版全部功能，另有本机 Qwen3-VL 按需描述图片细节 |
+| [Windows 基础版 · 152 MB](https://github.com/huxinchen/tuhe/releases/download/v2.0.1/Tuhe-2.0.1-Windows-x64.zip) | 推荐先用。批量检查、OCR、标准图比对、整批看图和审核导出 |
+| [Windows 增强版 · 1.74 GB](https://github.com/huxinchen/tuhe/releases/download/v2.0.1/Tuhe-2.0.1-Windows-x64-Plus.zip) | 包含基础版全部功能，另有本机 Qwen3-VL 按需描述图片细节 |
 
 商品资料和图片在本机处理。增强版的 [AI 细看](docs/media/detail.png) 只提供线索，不会自行批准商品。发布包和文件校验值见 [Releases](https://github.com/huxinchen/tuhe/releases)。
 

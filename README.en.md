@@ -1,8 +1,11 @@
 # Tuhe · Offline product image QA
 
+[![Star on GitHub](docs/star.svg)](https://github.com/huxinchen/tuhe)　If this tool helped, you can star it at the top right of the repository. Downloads are always available.
+
+
 [![Windows tests](https://github.com/huxinchen/tuhe/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/huxinchen/tuhe/actions/workflows/checks.yml)
 
-[中文](README.md) · [Download for Windows](https://github.com/huxinchen/tuhe/releases/latest) · [34-second demo](https://huxinchen.github.io/tuhe/#video) · [Sample report](https://huxinchen.github.io/tuhe/report.html)
+[Try the English demo](https://huxinchen.github.io/tuhe/en.html) · [中文](README.md) · [Download for Windows](https://github.com/huxinchen/tuhe/releases/latest) · [34-second demo](https://huxinchen.github.io/tuhe/#video) · [Sample report](https://huxinchen.github.io/tuhe/report.html)
 
 A supplier sent the right SKU with the wrong photo. The catalog says **red**, but the shoe is **blue**. The reference and the new photo score **0.98** on visual similarity. Tuhe checks color separately and flags the mismatch.
 

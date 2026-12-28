@@ -1,0 +1,37 @@
+name: Verify and stage Windows UI update 2.0.1
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'huxinchen/tuhe' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify UI syntax
+        run: |
+          node --check static/forms.js
+          node --check docs/star.js
+          node --check docs/quiz.js
+      - name: Retrieve official Windows builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v2.0.0 --dir original --pattern '*.zip' --pattern LICENSE.txt
+      - name: Verify, update and test both archives
+        run: python3 tools/repack_ui.py
+      - name: Stage release assets on the matching draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view v2.0.1 --json isDraft --jq .isDraft)" = true
+          test "$(gh release view v2.0.1 --json targetCommitish --jq .targetCommitish)" = "$GITHUB_SHA"
+          for file in release/*; do
+            gh release upload v2.0.1 "$file" --clobber
+          done
